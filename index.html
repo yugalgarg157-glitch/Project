@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yugal Garg | AI/ML Developer Portfolio</title>
+<meta name="claude:search" content="Interactive personal portfolio website for Yugal Garg, an AI and data science student and developer. Browse filterable projects with detail popups, experience timeline, skills, certifications and contact options. Has a dark and light theme toggle. Resembles a modern developer portfolio template.">
+<style>
+:root{--bg:#0a0c11;--bg2:#0f121a;--card:#141824;--line:#222a3a;--tx:#e9ecf4;--mut:#9aa4ba;--ac:#6ea8ff;--ac2:#7ee0c3;--glow:rgba(110,168,255,.18)}
+[data-theme=light]{--bg:#f6f7fb;--bg2:#eceff7;--card:#fff;--line:#dfe4ef;--tx:#141a29;--mut:#566079;--ac:#2554d6;--ac2:#0a8a68;--glow:rgba(37,84,214,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .3s,color .3s}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;letter-spacing:.5px;color:var(--tx)}.logo span{color:var(--ac)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--mut);padding:6px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
+.links a:hover{text-decoration:none;color:var(--tx)}
+.links a.on{color:var(--ac);background:var(--glow)}
+#theme{border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:38px;flex:none}
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2));width:0;z-index:30}
+</style>
+<div id="bar"></div>
+<nav><div class="w">
+<a class="logo" href="#home">YG<span>.</span></a>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div>
+<button id="theme" aria-label="Toggle light or dark theme">☾</button>
+</div></nav>
+
+<style>
+#home{padding:84px 0 56px;position:relative;overflow:hidden}
+#home::before{content:"";position:absolute;inset:-20% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ac2);border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac2);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(38px,8vw,72px);line-height:1.05;margin:20px 0 12px;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(18px,3.4vw,26px);color:var(--mut);min-height:1.6em}
+.role b{color:var(--tx)}.caret{display:inline-block;width:2px;height:1em;background:var(--ac);margin-left:2px;vertical-align:-2px;animation:pulse 1s infinite}
+.lead{max-width:600px;color:var(--mut);font-size:18px;margin:16px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;color:var(--tx)}
+.btn:hover{text-decoration:none;border-color:var(--ac);transform:translateY(-2px)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:48px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:28px;line-height:1.2}.stat small{color:var(--mut)}
+</style>
+<header id="home"><div class="w">
+<span class="pill"><i class="dot"></i>Open to internships &amp; collaborations</span>
+<h1>Hi, I'm <em>Yugal Garg</em></h1>
+<div class="role">I build <b id="typed"></b><span class="caret"></span></div>
+<p class="lead">B.Tech student in Computer Science (AI &amp; Data Science). I turn data into working products: ML models, NLP chatbots, full-stack apps and IoT systems.</p>
+<div class="row">
+<a class="btn p" href="#projects">View projects</a>
+<a class="btn" href="https://github.com/yugalgarg157-glitch">GitHub ↗</a>
+<a class="btn" href="https://linkedin.com/in/yugal-garg-6652803ab">LinkedIn ↗</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="7">0</b><small>Projects built</small></div>
+<div class="stat"><b data-n="8.04" data-d="2">0</b><small>CGPA / 10</small></div>
+<div class="stat"><b data-n="20" data-s="+">0</b><small>Research papers reviewed</small></div>
+<div class="stat"><b data-n="98.99" data-d="2" data-s="%">0</b><small>Malaria model val. accuracy</small></div>
+</div>
+</div></header>
+
+<style>
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--ac);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(26px,4.5vw,36px);margin:6px 0 10px;letter-spacing:-.5px}
+.sub{color:var(--mut);margin:0 0 30px;max-width:620px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin:0 0 8px;font-size:17px}.box p{margin:0 0 10px;color:var(--mut)}
+.edu b{display:block}.edu small{color:var(--mut)}
+</style>
+<section id="about"><div class="w rv">
+<div class="eyebrow">About</div><h2>Who I am</h2>
+<div class="two">
+<div class="box"><p>I'm a second-year student at Amrita Vishwa Vidyapeetham who likes finishing things end to end: cleaning data, training and comparing models, then wrapping them in a web app someone can actually use.</p>
+<p>My work so far covers deep learning for medical images, NLP chatbots, an autonomous content agent built for a hackathon, and a Raspberry Pi security system. Outside projects, I practise Java and DSA and have contributed to a materials-science research paper.</p></div>
+<div class="box edu"><h3>Education</h3><b>B.Tech, CSE (AI &amp; Data Science)</b><small>Amrita Vishwa Vidyapeetham · 2025 – 2029</small><p style="margin-top:10px">CGPA 8.04 / 10</p><small>DSA · OOP · DBMS · Operating Systems · Linear Algebra · Probability &amp; Statistics · ML Foundations</small></div>
+</div></div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.f{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:99px;font-size:14px;color:var(--mut)}
+.f:hover{color:var(--tx)}.f.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 12px 30px var(--glow)}
+.pc h3{margin:0;font-size:18px}.pc p{margin:0;color:var(--mut);font-size:15px}
+.cat{font-size:12px;color:var(--ac2);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--glow);color:var(--ac)}
+.more{margin-top:auto;font-size:14px;color:var(--ac);font-weight:600}
+#empty{display:none;color:var(--mut)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:18px;padding:0;max-width:640px;width:calc(100% - 32px);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.dh{padding:24px 24px 0;display:flex;justify-content:space-between;gap:12px}
+.dh h3{margin:2px 0 0;font-size:22px}
+.x{border:1px solid var(--line);background:var(--bg2);border-radius:10px;width:36px;height:36px;flex:none}
+.db{padding:16px 24px 24px;display:grid;gap:14px}
+.db h4{margin:0 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.db ul{margin:0;padding-left:18px;color:var(--tx)}.db li{margin:4px 0}.db p{margin:0}
+</style>
+<section id="projects"><div class="w rv">
+<div class="eyebrow">Projects</div><h2>Things I've built</h2>
+<p class="sub">Click any card for the problem, what I built and the stack. Source code is on GitHub.</p>
+<div class="filters" id="filters" role="tablist"></div>
+<div class="grid" id="grid"></div>
+<p id="empty">No projects in this category yet.</p>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><div class="cat" id="dc"></div><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">✕</button></div><div class="db" id="dbody"></div></dialog>
+
+<style>
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:26px;display:grid;gap:26px}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--glow)}
+.tl h3{margin:0;font-size:18px}.tl small{color:var(--ac2);font-weight:600}
+.tl ul{margin:8px 0 0;padding-left:18px;color:var(--mut)}.tl li{margin:3px 0}
+</style>
+<section id="experience"><div class="w rv">
+<div class="eyebrow">Experience</div><h2>Internship, research &amp; learning</h2><p class="sub">Where I've applied the skills outside the classroom.</p>
+<div class="tl">
+<div><h3>AI/ML Intern · SmartBridge</h3><small>2025 · Remote</small><ul><li>Built a CNN to detect malaria-infected cells from microscopy images.</li><li>Co-developed an NLP chatbot; owned intent classification and response generation.</li><li>Delivered 2 AI projects with documentation, evaluation reports and GitHub repos.</li></ul></div>
+<div><h3>Research Contributor · Low Alloy Steel Study</h3><small>2024 – 2025</small><ul><li>Reviewed 20+ papers to find gaps in heat-treated low alloy steel performance.</li><li>Analysed tensile strength, hardness, toughness and yield strength data.</li><li>Contributed to the manuscript in IEEE/APA style.</li></ul></div>
+<div><h3>Google Build with AI Workshops · Orca AI Club × Google</h3><small>2026</small><ul><li>ADK agent with MCP servers for BigQuery and Google Maps.</li><li>Personalised agents with ADK, MCP and Memory Bank.</li><li>Gemini-powered YouTube summarizer using Google AI APIs.</li></ul></div>
+<div><h3>IBM Software Engineering Essentials · Coursera</h3><small>2025</small><ul><li>IBM Digital Credential. Also completed a Git &amp; GitHub workshop (2025).</li></ul></div>
+</div></div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.sg .box h3{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+</style>
+<section id="skills"><div class="w rv">
+<div class="eyebrow">Skills</div><h2>Toolbox</h2><p class="sub">Grouped by what I use them for.</p>
+<div class="sg" id="sg"></div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.cg{grid-template-columns:1fr}}
+.ct{display:grid;gap:10px;align-content:start}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--tx)}
+.ci:hover{text-decoration:none;border-color:var(--ac)}
+.ci small{color:var(--mut);display:block}
+.cp{border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:5px 12px;font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;margin-bottom:12px}
+textarea{min-height:110px;resize:vertical}
+#msg{font-size:14px;color:var(--ac2);min-height:1.4em;margin:8px 0 0}
+footer{padding:28px 0;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section id="contact"><div class="w rv">
+<div class="eyebrow">Contact</div><h2>Let's work together</h2><p class="sub">Open to internships, research and project collaborations in AI, ML and software engineering.</p>
+<div class="cg">
+<div class="ct">
+<div class="ci"><div><small>Email</small>yugalgarg157@gmail.com</div><button class="cp" data-copy="yugalgarg157@gmail.com">Copy</button></div>
+<a class="ci" href="https://github.com/yugalgarg157-glitch"><div><small>GitHub</small>yugalgarg157-glitch</div>↗</a>
+<a class="ci" href="https://linkedin.com/in/yugal-garg-6652803ab"><div><small>LinkedIn</small>yugal-garg</div>↗</a>
+</div>
+<form class="box" id="form">
+<label for="n">Your name</label><input id="n" required>
+<label for="e">Your email</label><input id="e" type="email" required>
+<label for="m">Message</label><textarea id="m" required></textarea>
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="row"><button class="btn p" type="submit" id="send">Send message</button><button class="btn" type="button" id="cm">Copy message</button></div>
+<p id="msg" role="status"></p>
+</form>
+</div></div></section>
+<footer>© 2026 Yugal Garg · Built with HTML, CSS and JavaScript</footer>
+
+<script>
+var G="https://github.com/yugalgarg157-glitch/";
+var P=[
+{t:"Orbit AI: College Project Tracker",c:"Web",s:["Node.js","Express","JWT","bcrypt","JavaScript"],r:"orbit-ai-project-tracker",d:"Project teams and faculty at college lack one place to plan work, assign roles and see who is falling behind.",
+ b:["Kanban board (To Do, In Progress, Blocked, In Review, Done) with drag and drop and a confetti celebration on completion.","Role-based permissions for Team Lead, members and read-only Faculty with remarks.","AI insights: risk detection, workload balance and a project health score.","Express REST API with JWT auth and bcrypt, JSON file store and a single-file frontend; no database needed."]},
+{t:"Autonomous AI Creator",c:"AI",s:["Node.js","Express","Claude API","node-cron","RSS"],r:"autonomous-ai-creator",d:"Built for the AB Talks Hackathon (Team TRIHACKERS): an AI persona that publishes tech content with no human in the loop.",
+ b:["Discovers topics from 8+ live RSS feeds and Hacker News.","Claude-powered editorial judge rejects weak topics and explains each choice.","Memory store prevents repeated posts; scheduler publishes about every 35 minutes.","One API call (/api/agent/init) starts the whole agent."]},
+{t:"Malaria Cell Detection",c:"AI",s:["Python","TensorFlow","Keras","Flask","scikit-learn"],r:"Smartbrdge-project",d:"Manual malaria screening from blood smears is slow; this classifies cell images as parasitized or uninfected.",
+ b:["Custom CNN reached about 98.99% validation accuracy and 0.9995 ROC-AUC (reported in the repo).","Compared CustomCNN, MobileNetV2 and EfficientNetB0 with a multi-model training script.","Data preparation, exploration and evaluation scripts included.","Flask app: upload an image, get a prediction with confidence."]},
+{t:"Plant Disease Detection",c:"AI",s:["Python","TensorFlow","MobileNetV2","Flask","Seaborn"],r:"SMART-PROJECT",d:"Identify crop leaf diseases from a photo using transfer learning.",
+ b:["MobileNetV2 with ImageNet weights, fine-tuned on the New Plant Diseases dataset.","Early stopping, learning-rate reduction and best-model checkpointing.","Dataset exploration plots and evaluation reports (metrics, classification report).","Flask web app for uploading a leaf image."]},
+{t:"Quotes Recommendation Chatbot",c:"NLP",s:["Python","Rasa","Flask","NLP","YAML"],r:"CHATBOT-",d:"People under stress or low motivation have to search for uplifting content manually; this chatbot recommends it by intent and mood.",
+ b:["Rasa NLU and Core for intents: motivation, inspiration, success, love, humour, stress, anxiety, sadness.","Multilingual input examples in English, Hindi and Telugu.","Flask chat UI connected to the Rasa REST API.","One-command start and stop scripts."]},
+{t:"Parkinson's Disease Classification",c:"AI",s:["Python","Scikit-learn","Pandas","NumPy","Seaborn"],r:"",d:"Can biomedical voice measurements separate Parkinson's patients from healthy people?",
+ b:["Pipeline on 195 records with 23 acoustic features.","Missing value imputation, outlier detection and feature scaling.","Benchmarked SVM, Random Forest and Logistic Regression.","Evaluated with accuracy, precision, recall, F1 and confusion matrices."]},
+{t:"IoT Anti-Theft Security System",c:"IoT",s:["Python","Raspberry Pi","PIR sensors","Bluetooth"],r:"",d:"A low-cost real-time intrusion detector with instant alerts.",
+ b:["Raspberry Pi as controller with PIR motion sensors and Bluetooth modules.","Interrupt-driven Python listeners with sub-second detection.","Buzzer and push-notification alerts, plus Bluetooth broadcast to paired devices."]}
+];
+var K=[["Languages",["Java","Python","SQL"]],["ML / AI",["Machine Learning","Deep Learning","TensorFlow","NLP","Scikit-learn","Feature Engineering","Model Evaluation"]],["Data Science",["NumPy","Pandas","Matplotlib","Seaborn","EDA","Statistics"]],["Web &amp; Backend",["Flask","Node.js","Express","REST APIs","HTML/CSS/JS"]],["CS Fundamentals",["DSA","OOP","DBMS","Operating Systems"]],["Tools",["Git &amp; GitHub","VS Code","Jupyter","Google Colab","Raspberry Pi"]]];
+var $=function(i){return document.getElementById(i)};
+function chips(a){return '<div class="chips">'+a.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
+var cats=["All","AI","NLP","Web","IoT"],cur="All";
+function drawF(){$("filters").innerHTML=cats.map(function(c){return '<button class="f'+(c==cur?' on':'')+'" role="tab" aria-selected="'+(c==cur)+'" data-c="'+c+'">'+(c=="AI"?"ML / AI":c)+'</button>'}).join('')}
+function drawG(){var l=P.map(function(p,i){return[p,i]}).filter(function(x){return cur=="All"||x[0].c==cur});
+ $("grid").innerHTML=l.map(function(x){var p=x[0];return '<button class="pc" data-i="'+x[1]+'"><span class="cat">'+(p.c=="AI"?"ML / AI":p.c)+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p>'+chips(p.s.slice(0,4))+'<span class="more">Details →</span></button>'}).join('');
+ $("empty").style.display=l.length?"none":"block"}
+$("filters").addEventListener("click",function(e){var b=e.target.closest(".f");if(b){cur=b.dataset.c;drawF();drawG()}});
+$("grid").addEventListener("click",function(e){var b=e.target.closest(".pc");if(!b)return;var p=P[b.dataset.i];
+ $("dc").textContent=p.c=="AI"?"ML / AI":p.c;$("dt").textContent=p.t;
+ $("dbody").innerHTML='<div><h4>The problem</h4><p>'+p.d+'</p></div><div><h4>What I built</h4><ul>'+p.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h4>Stack</h4>'+chips(p.s)+'</div>'+(p.r?'<a class="btn p" style="justify-self:start" href="'+G+p.r+'">View on GitHub ↗</a>':'<p style="color:var(--mut)">Code not yet published on GitHub.</p>');
+ $("dlg").showModal()});
+$("dx").onclick=function(){$("dlg").close()};
+$("dlg").addEventListener("click",function(e){if(e.target==this)this.close()});
+$("sg").innerHTML=K.map(function(k){return '<div class="box"><h3>'+k[0]+'</h3>'+chips(k[1])+'</div>'}).join('');
+drawF();drawG();
+
+var th=document.documentElement;
+function setT(t){th.dataset.theme=t;$("theme").textContent=t=="dark"?"☾":"☀";try{localStorage.setItem("yg-theme",t)}catch(e){}}
+var st=null;try{st=localStorage.getItem("yg-theme")}catch(e){}
+setT(st||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"));
+$("theme").onclick=function(){setT(th.dataset.theme=="dark"?"light":"dark")};
+
+var R=["machine learning models","NLP chatbots","full-stack web apps","IoT systems"],ri=0,ci=0,del=false;
+function tick(){var w=R[ri];ci+=del?-1:1;$("typed").textContent=w.slice(0,ci);var t=del?35:80;
+ if(!del&&ci==w.length){del=true;t=1400}else if(del&&ci==0){del=false;ri=(ri+1)%R.length;t=300}setTimeout(tick,t)}
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(calm){$("typed").textContent=R[0]}else tick();
+
+function count(el){var n=+el.dataset.n,d=+el.dataset.d||0,s=el.dataset.s||"",t0=null;
+ function f(t){t0=t0||t;var k=Math.min((t-t0)/1200,1);el.textContent=(n*k).toFixed(d)+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+document.querySelectorAll("[data-n]").forEach(function(el){el.textContent=(+el.dataset.n).toFixed(+el.dataset.d||0)+(el.dataset.s||"")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.05});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})});
+if(!calm)document.querySelectorAll("[data-n]").forEach(function(el){co.observe(el)});
+
+var secs=["about","projects","experience","skills","contact"].map($);
+addEventListener("scroll",function(){var h=document.documentElement;$("bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+ var c="";secs.forEach(function(s){if(s.getBoundingClientRect().top<120)c=s.id});
+ document.querySelectorAll("#links a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+c)})},{passive:true});
+
+function copy(txt,done){try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}}
+document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copy(b.dataset.copy,function(ok){b.textContent=ok?"Copied ✓":"Select & copy";setTimeout(function(){b.textContent="Copy"},1800)})}});
+function body(){return "Hi Yugal,\n\n"+$("m").value+"\n\n— "+$("n").value+" ("+$("e").value+")"}
+$("form").addEventListener("submit",function(e){e.preventDefault();
+ if($("hp").value)return;
+ var btn=$("send"),old=btn.textContent;btn.disabled=true;btn.textContent="Sending…";$("msg").textContent="";
+ fetch("https://formsubmit.co/ajax/yugalgarg157@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+  body:JSON.stringify({name:$("n").value,email:$("e").value,message:$("m").value,_subject:"Portfolio message from "+$("n").value,_replyto:$("e").value,_template:"table",_captcha:"false"})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false")throw 0;return j})})
+ .then(function(){$("msg").textContent="✓ Message sent! Thanks, I'll reply soon.";$("form").reset()})
+ .catch(function(){$("msg").innerHTML="Couldn't send from here. <a href=\"mailto:yugalgarg157@gmail.com?subject="+encodeURIComponent("Portfolio enquiry from "+$("n").value)+"&body="+encodeURIComponent(body())+"\">Open in your email app</a> or use Copy message."})
+ .then(function(){btn.disabled=false;btn.textContent=old})});
+$("cm").onclick=function(){copy("To: yugalgarg157@gmail.com\n\n"+body(),function(ok){$("msg").textContent=ok?"Message copied. Paste it into your email.":"Couldn't copy automatically; please select the text and copy it."})};
+</script>
+</body>
+</html>
